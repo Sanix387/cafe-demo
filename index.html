@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кофейня — Меню и бронь столика</title>
+  <title>ROAST CAFE — Меню и бронь столика</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -33,7 +33,6 @@
       padding: 0 16px;
     }
 
-    /* Навигация */
     .topbar {
       position: sticky;
       top: 0;
@@ -70,7 +69,6 @@
 
     .nav-links a:hover { color: var(--accent); }
 
-    /* Шапка */
     .hero {
       margin-top: 16px;
       background: linear-gradient(135deg, #2b211c 0%, #433025 100%);
@@ -134,7 +132,6 @@
       color: #fff;
     }
 
-    /* Секции */
     section { margin-top: 28px; }
 
     .section-title {
@@ -143,7 +140,6 @@
       margin-bottom: 12px;
     }
 
-    /* Категории меню */
     .tabs {
       display: flex;
       gap: 8px;
@@ -173,7 +169,6 @@
       border-color: var(--text);
     }
 
-    /* Список блюд */
     .menu-list {
       display: flex;
       flex-direction: column;
@@ -219,7 +214,6 @@
       margin-top: 2px;
     }
 
-    /* Форма брони */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -276,9 +270,14 @@
       font-size: 14px;
     }
 
+    .status.error {
+      background: #fdf0ef;
+      border-color: #f3c2be;
+      color: #8f261e;
+    }
+
     .status.show { display: block; }
 
-    /* Контакты */
     .contact-row {
       display: flex;
       justify-content: space-between;
@@ -321,7 +320,6 @@
   </header>
 
   <main class="wrap">
-    <!-- Шапка -->
     <div class="hero">
       <div class="badge" id="heroHours">Ежедневно • 08:00 – 23:00</div>
       <h1 id="heroTitle">ROAST CAFE</h1>
@@ -332,14 +330,12 @@
       </div>
     </div>
 
-    <!-- Меню -->
     <section id="menu">
       <h2 class="section-title">Меню</h2>
       <div class="tabs" id="tabs"></div>
       <div class="menu-list" id="menuList"></div>
     </section>
 
-    <!-- Бронирование -->
     <section id="booking">
       <h2 class="section-title">Забронировать столик</h2>
       <div class="card">
@@ -390,7 +386,6 @@
       </div>
     </section>
 
-    <!-- Контакты -->
     <section id="contacts">
       <h2 class="section-title">Контакты</h2>
       <div class="card">
@@ -416,7 +411,7 @@
   </main>
 
   <script>
-    // === НАСТРОЙКИ ЗАВЕДЕНИЯ (меняй под любого клиента) ===
+    // === НАСТРОЙКИ ЗАВЕДЕНИЯ ===
     const CONFIG = {
       name: "ROAST CAFE",
       subtitle: "Свежий кофе, завтраки весь день и уютные столики в центре города.",
@@ -424,12 +419,10 @@
       address: "ул. Ленина, 25",
       phone: "+7 (999) 000-00-00",
       phoneRaw: "+79990000000",
-      telegramUsername: "durov", // замени на логин кафе без @
+      telegramUsername: "durov",
       mapUrl: "https://2gis.ru/",
-
-      // Если вставишь данные бота — заявки полетят прямо в Telegram автоматически:
-      botToken: "", // токен от @BotFather
-      chatId: ""    // твой ID от @userinfobot
+      botToken: "9076990008:AAHzqcMdAu0WASK9dTgAcUP1ntjNU9cVur4",
+      chatId: "8943703866"
     };
 
     // === МЕНЮ ===
@@ -440,11 +433,10 @@
       { cat: "Еда", name: "Сырники со сметаной", desc: "Тёплые сырники из фермерского творога с ягодами", meta: "220 г", price: 390 },
       { cat: "Еда", name: "Тост с авокадо и яйцом", desc: "Хрустящий хлеб на закваске, гуакамоле, яйцо пашот", meta: "250 г", price: 460 },
       { cat: "Еда", name: "Бургер с говядиной", desc: "Мраморная котлета, чеддер, фирменный соус и картофель", meta: "340 г", price: 590 },
-      { cat: "Десерты", name: "Круассан миндальный", desc: "Слоеный круассан с миндальным кремом", meta: "110 г", price: 230 },
+      { cat: "Десерты", name: "Круассан миндальный", desc: "Слоёный круассан с миндальным кремом", meta: "110 г", price: 230 },
       { cat: "Десерты", name: "Чизкейк Сан-Себастьян", desc: "Нежный сливочный чизкейк с карамельной корочкой", meta: "150 г", price: 360 }
     ];
 
-    // Применяем настройки
     document.title = CONFIG.name + " — Меню и бронь";
     document.getElementById("navBrand").textContent = CONFIG.name;
     document.getElementById("heroTitle").textContent = CONFIG.name;
@@ -457,12 +449,10 @@
     document.getElementById("tgLink").href = "https://t.me/" + CONFIG.telegramUsername;
     document.getElementById("mapLink").href = CONFIG.mapUrl;
 
-    // Ставим сегодняшнюю дату в форме
     const today = new Date().toISOString().split("T")[0];
     document.getElementById("bookDate").value = today;
     document.getElementById("bookDate").min = today;
 
-    // Рендер вкладок и меню
     const categories = ["Все", ...new Set(MENU.map(item => item.cat))];
     let currentCat = "Все";
 
@@ -507,7 +497,6 @@
     renderTabs();
     renderMenu();
 
-    // Отправка брони
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -530,23 +519,28 @@
       const statusBox = document.getElementById("statusBox");
       btn.disabled = true;
       btn.textContent = "Отправляем...";
+      statusBox.classList.remove("show", "error");
 
       try {
-        if (CONFIG.botToken && CONFIG.chatId) {
-          await fetch(`https://api.telegram.org/bot${CONFIG.botToken}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: CONFIG.chatId, text })
-          });
+        const res = await fetch(`https://api.telegram.org/bot${CONFIG.botToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: CONFIG.chatId, text })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.description || "Ошибка отправки");
         }
-        statusBox.textContent = `Готово, ${name}! Заявка на ${date} в ${time} (${guests}) отправлена. Мы скоро подтвердим бронь.`;
+
+        statusBox.textContent = `Готово, ${name}! Заявка на ${date} в ${time} (${guests}) отправлена в Telegram.`;
         statusBox.classList.add("show");
         e.target.reset();
         document.getElementById("bookDate").value = today;
         document.getElementById("bookTime").value = "19:00";
       } catch (err) {
-        statusBox.textContent = "Не удалось отправить в Telegram. Позвоните нам напрямую: " + CONFIG.phone;
-        statusBox.classList.add("show");
+        statusBox.textContent = "Ошибка Telegram: " + err.message + " (проверь, нажал ли Start в своём боте).";
+        statusBox.classList.add("show", "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Подтвердить бронь";
@@ -554,4 +548,4 @@
     });
   </script>
 </body>
-</html
+</html>
