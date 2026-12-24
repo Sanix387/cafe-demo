@@ -1,462 +1,557 @@
-```html
 <!DOCTYPE html>
-<html lang="ru" class="light">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#FAF7F2" />
-  <title>ROAST & BISTRO — GastroQR PRO</title>
-
-  <!-- Google Fonts: Manrope & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Manrope', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кофейня — Меню и бронь столика</title>
   <style>
     :root {
-      --accent: #C85A32;
-      --accent-hover: #B04A25;
-      --accent-soft: rgba(200, 90, 50, 0.12);
-      --accent-contrast: #FFFFFF;
-      --bg-light: #FAF7F2;
-      --card-light: #FFFFFF;
-      --bg-dark: #111318;
-      --card-dark: #191C24;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1f1a17;
+      --muted: #6f655e;
+      --accent: #b86b35;
+      --accent-dark: #945224;
+      --border: #ebe3d9;
+      --radius: 16px;
     }
 
-    * { -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: #EDE8E0;
-      overscroll-behavior-y: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
     }
 
-    html.dark body {
-      background-color: #08090C;
-    }
-
-    /* Mobile Frame on Desktop, Fullscreen on Mobile */
-    .app-frame {
-      max-width: 460px;
-      width: 100%;
-      min-height: 100vh;
+    .wrap {
+      max-width: 520px;
       margin: 0 auto;
-      background-color: var(--bg-light);
-      position: relative;
+      padding: 0 16px;
+    }
+
+    /* Навигация */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .brand-mini {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Шапка */
+    .hero {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #2b211c 0%, #433025 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    /* Секции */
+    section { margin-top: 28px; }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* Категории меню */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Список блюд */
+    .menu-list {
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
 
-    html.dark .app-frame {
-      background-color: var(--bg-dark);
+    .dish {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    @media (min-width: 500px) {
-      .app-frame {
-        box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.25);
-        border-left: 1px solid rgba(148, 163, 184, 0.15);
-        border-right: 1px solid rgba(148, 163, 184, 0.15);
-      }
+    .dish-name {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 3px;
     }
 
-    .bg-accent { background-color: var(--accent); color: var(--accent-contrast); }
-    .bg-accent:hover { background-color: var(--accent-hover); }
-    .bg-accent-soft { background-color: var(--accent-soft); }
-    .text-accent { color: var(--accent); }
-    .border-accent { border-color: var(--accent); }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-
-    /* Story Ring Gradient */
-    .story-ring {
-      background: linear-gradient(135deg, var(--accent) 0%, #F59E0B 55%, #EC4899 100%);
-      padding: 2.5px;
+    .dish-desc {
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .dish-right {
+      text-align: right;
+      white-space: nowrap;
     }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(32px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes storyProgress {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
-    .animate-fade { animation: fadeIn 0.2s ease-out; }
-    .animate-sheet { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
-    .story-bar-anim { animation: storyProgress 5.5s linear forwards; }
 
-    /* Print styling for QR Table Tent */
-    @media print {
-      body * { visibility: hidden; }
-      #qr-print-area, #qr-print-area * { visibility: visible; }
-      #qr-print-area {
-        position: fixed;
-        inset: 0;
-        margin: auto;
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        background: white !important;
-        color: black !important;
-      }
+    .dish-price {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-dark);
+    }
+
+    .dish-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Форма брони */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fdfbf8;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .full-btn { width: 100%; margin-top: 4px; }
+
+    .status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #eef8f0;
+      border: 1px solid #bfe5c8;
+      color: #1f5c2e;
+      font-size: 14px;
+    }
+
+    .status.show { display: block; }
+
+    /* Контакты */
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    .contact-row:last-of-type { border-bottom: none; }
+    .contact-label { color: var(--muted); }
+    .contact-val { font-weight: 600; text-align: right; }
+    .contact-val a { color: var(--accent-dark); text-decoration: none; }
+
+    .contact-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
   </style>
 </head>
-<body class="text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-500 selection:text-white">
+<body>
 
-  <div class="app-frame">
-    <!-- ==================== STICKY HEADER ==================== -->
-    <header class="sticky top-0 z-30 bg-[#FAF7F2]/92 dark:bg-[#111318]/92 backdrop-blur-xl border-b border-stone-200/70 dark:border-slate-800/80 px-4 py-3">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Brand -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="hdr-logo" class="w-10 h-10 rounded-2xl bg-accent flex items-center justify-center font-extrabold text-base shadow-sm shrink-0">
-            R
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-mini" id="navBrand">ROAST CAFE</div>
+      <nav class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#booking">Бронь</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Шапка -->
+    <div class="hero">
+      <div class="badge" id="heroHours">Ежедневно • 08:00 – 23:00</div>
+      <h1 id="heroTitle">ROAST CAFE</h1>
+      <p id="heroSubtitle">Свежий кофе, завтраки весь день и уютные столики в центре города.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Забронировать</a>
+        <a href="#menu" class="btn btn-light">Смотреть меню</a>
+      </div>
+    </div>
+
+    <!-- Меню -->
+    <section id="menu">
+      <h2 class="section-title">Меню</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="menu-list" id="menuList"></div>
+    </section>
+
+    <!-- Бронирование -->
+    <section id="booking">
+      <h2 class="section-title">Забронировать столик</h2>
+      <div class="card">
+        <form id="bookingForm" class="form-grid">
+          <div>
+            <label for="guestName">Ваше имя</label>
+            <input id="guestName" type="text" placeholder="Например, Алим" required />
           </div>
-          <div class="min-w-0 leading-tight">
-            <div class="flex items-center gap-1.5">
-              <h1 id="hdr-name" class="font-extrabold text-[15px] tracking-tight truncate">ROAST & BISTRO</h1>
-              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 shrink-0">4.9 ★</span>
+
+          <div>
+            <label for="guestPhone">Телефон</label>
+            <input id="guestPhone" type="tel" placeholder="+7 (999) 123-45-67" required />
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="bookDate">Дата</label>
+              <input id="bookDate" type="date" required />
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-slate-400 mt-0.5 truncate">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-              <span id="hdr-hours" class="truncate">Открыто до 23:00</span>
+            <div>
+              <label for="bookTime">Время</label>
+              <input id="bookTime" type="time" value="19:00" required />
             </div>
           </div>
-        </div>
 
-        <!-- Header Actions -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-waiter" title="Вызвать официанта" class="h-9 px-2.5 rounded-xl bg-white dark:bg-[#191C24] border border-stone-200 dark:border-slate-800 text-xs font-bold flex items-center gap-1 shadow-xs hover:border-stone-300 active:scale-95 transition">
-            <span>🔔</span>
-            <span class="hidden min-[380px]:inline">Официант</span>
-          </button>
-          <button id="btn-theme" title="Сменить тему" class="w-9 h-9 rounded-xl bg-white dark:bg-[#191C24] border border-stone-200 dark:border-slate-800 flex items-center justify-center text-sm shadow-xs active:scale-95 transition">
-            <span id="theme-icon">🌙</span>
-          </button>
-          <button id="btn-admin" title="Панель владельца" class="w-9 h-9 rounded-xl bg-white dark:bg-[#191C24] border border-stone-200 dark:border-slate-800 flex items-center justify-center text-sm shadow-xs active:scale-95 transition">
-            <span id="admin-icon">⚙️</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Slogan -->
-      <div id="hdr-slogan" class="text-[11px] text-stone-500 dark:text-slate-400 mt-1.5 truncate">
-        Спешелти кофе • Завтраки весь день
-      </div>
-
-      <!-- Dine-in / Takeaway Switcher & Wi-Fi Bar -->
-      <div id="guest-subbar" class="mt-2.5 space-y-2">
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-stone-200/70 dark:bg-[#191C24]">
-          <button id="mode-dinein" class="py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-            <span>🪑 В зале</span>
-            <span id="hdr-table-pill" class="text-[10px] opacity-80">(Стол №5)</span>
-          </button>
-          <button id="mode-takeaway" class="py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-            <span>🛍️ С собой</span>
-            <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">-10%</span>
-          </button>
-        </div>
-
-        <!-- Wi-Fi Quick Copy -->
-        <button id="btn-wifi" class="w-full px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#191C24]/90 border border-stone-200/80 dark:border-slate-800 flex items-center justify-between text-[11px] active:scale-[0.99] transition">
-          <span class="flex items-center gap-1.5 text-stone-600 dark:text-slate-300 truncate">
-            <span>📶</span>
-            <span>Wi-Fi: <b id="hdr-wifi-ssid">ROAST_Guest</b></span>
-          </span>
-          <span class="font-bold text-accent shrink-0">Скопировать пароль 📋</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main id="app-main" class="flex-1 px-4 pt-3 pb-32">
-      <!-- Dynamic View -->
-    </main>
-
-    <!-- ==================== FLOATING CART BUTTON ==================== -->
-    <div id="floating-cart-wrap" class="hidden fixed bottom-20 left-0 right-0 z-30 pointer-events-none">
-      <div class="max-w-[460px] mx-auto px-4">
-        <button id="btn-open-cart" class="pointer-events-auto w-full py-3.5 px-4 rounded-2xl bg-accent shadow-xl shadow-black/20 flex items-center justify-between font-extrabold text-sm active:scale-[0.98] transition animate-sheet">
-          <div class="flex items-center gap-2">
-            <span id="cart-count-badge" class="w-6 h-6 rounded-lg bg-black/20 flex items-center justify-center text-xs font-black">0</span>
-            <span>Корзина</span>
+          <div>
+            <label for="guests">Количество гостей</label>
+            <select id="guests">
+              <option value="1 гость">1 гость</option>
+              <option value="2 гостя" selected>2 гостя</option>
+              <option value="3 гостя">3 гостя</option>
+              <option value="4 гостя">4 гостя</option>
+              <option value="5+ гостей">5+ гостей</option>
+            </select>
           </div>
-          <div class="flex items-center gap-1.5">
-            <span id="cart-total-text">0 ₽</span>
-            <span>→</span>
-          </div>
-        </button>
-      </div>
-    </div>
 
-    <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
-    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-30">
-      <div class="max-w-[460px] mx-auto bg-white/95 dark:bg-[#151820]/95 backdrop-blur-xl border-t border-stone-200/80 dark:border-slate-800 pb-safe">
-        <div class="grid grid-cols-4 h-16 px-1">
-          <button data-tab="menu" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl transition active:scale-95">
-            <span class="text-xl leading-none">🍽️</span>
-            <span class="text-[11px] font-semibold">Меню</span>
+          <div>
+            <label for="note">Пожелания (необязательно)</label>
+            <textarea id="note" rows="2" placeholder="Столик у окна, детский стул..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-btn" id="submitBtn">
+            Подтвердить бронь
           </button>
-          <button data-tab="review" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 rounded-xl transition active:scale-95">
-            <span class="text-xl leading-none">⭐</span>
-            <span class="text-[11px] font-semibold">Отзыв</span>
-            <span class="absolute top-1 right-2 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[8px] font-extrabold tracking-tight">Подарок</span>
-          </button>
-          <button data-tab="about" class="nav-btn flex flex-col items-center justify-center gap-0.5 rounded-xl transition active:scale-95">
-            <span class="text-xl leading-none">📍</span>
-            <span class="text-[11px] font-semibold">О нас</span>
-          </button>
-          <button data-tab="orders" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 rounded-xl transition active:scale-95">
-            <span class="text-xl leading-none">🧾</span>
-            <span class="text-[11px] font-semibold">Заказы</span>
-            <span id="nav-orders-dot" class="hidden absolute top-1.5 right-6 w-2 h-2 rounded-full bg-emerald-500"></span>
-          </button>
+        </form>
+
+        <div class="status" id="statusBox"></div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+      <h2 class="section-title">Контакты</h2>
+      <div class="card">
+        <div class="contact-row">
+          <span class="contact-label">Адрес</span>
+          <span class="contact-val" id="cAddress">ул. Ленина, 25</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Часы работы</span>
+          <span class="contact-val" id="cHours">08:00 – 23:00</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Телефон</span>
+          <span class="contact-val"><a id="cPhone" href="tel:+79990000000">+7 (999) 000-00-00</a></span>
+        </div>
+
+        <div class="contact-btns">
+          <a id="tgLink" href="https://t.me/" target="_blank" class="btn btn-primary">Telegram</a>
+          <a id="mapLink" href="https://2gis.ru/" target="_blank" class="btn btn-outline">Открыть карту</a>
         </div>
       </div>
-    </nav>
-  </div>
+    </section>
+  </main>
 
-  <!-- ==================== BOTTOM SHEET MODAL ==================== -->
-  <div id="sheet-backdrop" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end justify-center">
-    <div id="sheet-panel" class="w-full max-w-[460px] bg-white dark:bg-[#191C24] rounded-t-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-sheet">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-stone-100 dark:border-slate-800 shrink-0">
-        <h3 id="sheet-title" class="font-extrabold text-sm truncate pr-3">Заголовок</h3>
-        <button id="sheet-close" class="w-8 h-8 rounded-full bg-stone-100 dark:bg-slate-800 flex items-center justify-center text-stone-500 dark:text-slate-300 hover:text-black dark:hover:text-white transition">✕</button>
-      </div>
-      <div id="sheet-body" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
-    </div>
-  </div>
-
-  <!-- ==================== FULLSCREEN STORY OVERLAY ==================== -->
-  <div id="story-overlay" class="hidden fixed inset-0 z-[55] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-fade">
-    <div id="story-card" class="w-full max-w-[400px] rounded-3xl overflow-hidden shadow-2xl relative text-white flex flex-col justify-between min-h-[520px] p-5">
-      <!-- Dynamic Story Content -->
-    </div>
-  </div>
-
-  <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] pointer-events-none w-[92%] max-w-[420px] flex flex-col items-center gap-2"></div>
-
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    /*************************************************************************
-     * 1. ПРЕСЕТЫ БРЕНДОВ (WHITE-LABEL ДЛЯ ПОКАЗА РАЗНЫМ ЗАВЕДЕНИЯМ)
-     *************************************************************************/
-    const BRAND_PRESETS = {
-      coffee: {
-        label: '☕ Кофейня',
-        name: 'ROAST & BISTRO',
-        slogan: 'Спешелти кофе • Завтраки весь день',
-        hours: 'Открыто до 23:00',
-        address: 'ул. Покровка, 19 • 3 мин от метро',
-        wifiSsid: 'ROAST_Guest',
-        wifiPass: 'coffee2026',
-        accent: '#C85A32',
-        accentHover: '#B04A25',
-        accentSoft: 'rgba(200, 90, 50, 0.13)'
-      },
-      burger: {
-        label: '🍔 Бургерная',
-        name: 'SMOKE & BUN',
-        slogan: 'Мраморная говядина • Крафтовые бургеры',
-        hours: 'Открыто до 00:00',
-        address: 'ул. Пятницкая, 34',
-        wifiSsid: 'SmokeBun_Free',
-        wifiPass: 'burger100',
-        accent: '#D97706',
-        accentHover: '#B45309',
-        accentSoft: 'rgba(217, 119, 6, 0.14)'
-      },
-      sushi: {
-        label: '🍣 Суши-бар',
-        name: 'KURO SUSHI',
-        slogan: 'Свежий лосось • Авторские роллы и рамен',
-        hours: 'Открыто до 23:30',
-        address: 'пр-т Мира, 52',
-        wifiSsid: 'Kuro_WiFi',
-        wifiPass: 'wasabi888',
-        accent: '#E11D48',
-        accentHover: '#BE123C',
-        accentSoft: 'rgba(225, 29, 72, 0.14)'
-      },
-      hookah: {
-        label: '💨 Кальянная',
-        name: 'MINT LOUNGE',
-        slogan: 'Авторские миксы • Чайная карта и кухня',
-        hours: 'Открыто до 03:00',
-        address: 'ул. Маросейка, 11',
-        wifiSsid: 'MintLounge_5G',
-        wifiPass: 'smoke2026',
-        accent: '#10B981',
-        accentHover: '#059669',
-        accentSoft: 'rgba(16, 185, 129, 0.14)'
-      },
-      bakery: {
-        label: '🥐 Пекарня',
-        name: 'CRUMB & BUTTER',
-        slogan: 'Французская выпечка • Свежий хлеб с 8:00',
-        hours: 'Открыто до 21:00',
-        address: 'ул. Большая Дмитровка, 8',
-        wifiSsid: 'CrumbBakery',
-        wifiPass: 'croissant',
-        accent: '#B45309',
-        accentHover: '#92400E',
-        accentSoft: 'rgba(180, 83, 9, 0.14)'
-      }
+    // === НАСТРОЙКИ ЗАВЕДЕНИЯ (меняй под любого клиента) ===
+    const CONFIG = {
+      name: "ROAST CAFE",
+      subtitle: "Свежий кофе, завтраки весь день и уютные столики в центре города.",
+      hours: "Ежедневно • 08:00 – 23:00",
+      address: "ул. Ленина, 25",
+      phone: "+7 (999) 000-00-00",
+      phoneRaw: "+79990000000",
+      telegramUsername: "durov", // замени на логин кафе без @
+      mapUrl: "https://2gis.ru/",
+
+      // Если вставишь данные бота — заявки полетят прямо в Telegram автоматически:
+      botToken: "", // токен от @BotFather
+      chatId: ""    // твой ID от @userinfobot
     };
 
-    /*************************************************************************
-     * 2. СТОРИС / АКЦИИ
-     *************************************************************************/
-    const STORIES = [
-      {
-        id: 'combo',
-        ringTitle: 'Комбо -20%',
-        emoji: '🔥',
-        gradient: 'from-orange-600 via-rose-600 to-amber-500',
-        title: 'Утреннее комбо -20%',
-        desc: 'Сырники из фермерского творога + любой спешелти кофе за 590 ₽ до 14:00 каждый день.',
-        ctaText: 'Добавить сырники в корзину',
-        actionType: 'item',
-        itemId: 'm5'
-      },
-      {
-        id: 'raf',
-        ringTitle: 'Тыквенный Раф',
-        emoji: '🍂',
-        gradient: 'from-amber-600 via-orange-500 to-yellow-500',
-        title: 'Хит сезона: Пряный Раф',
-        desc: 'Бархатный сливочный раф с домашним тыквенным пюре, корицей и ноткой бурбонской ванили.',
-        ctaText: 'Попробовать • 340 ₽',
-        actionType: 'item',
-        itemId: 'm2'
-      },
-      {
-        id: 'takeaway',
-        ringTitle: '-10% с собой',
-        emoji: '🛍️',
-        gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
-        title: 'Скидка 10% навынос',
-        desc: 'Переключите режим заказа на «С собой» — скидка применится автоматически ко всей корзине!',
-        ctaText: 'Включить режим «С собой»',
-        actionType: 'takeaway'
-      },
-      {
-        id: 'gift',
-        ringTitle: 'Десерт за отзыв',
-        emoji: '🎁',
-        gradient: 'from-violet-600 via-fuchsia-600 to-pink-500',
-        title: 'Комплимент за ваш отзыв',
-        desc: 'Оцените визит за 10 секунд во вкладке «Отзыв» и получите персональный промокод GIFT15.',
-        ctaText: 'Перейти к оценке ⭐',
-        actionType: 'review'
+    // === МЕНЮ ===
+    const MENU = [
+      { cat: "Кофе", name: "Капучино", desc: "Классический эспрессо с нежной молочной пеной", meta: "300 мл", price: 240 },
+      { cat: "Кофе", name: "Раф солёная карамель", desc: "Сливочный кофе с домашней карамелью", meta: "350 мл", price: 310 },
+      { cat: "Кофе", name: "Айс Латте", desc: "Охлаждённый кофе с молоком и льдом", meta: "350 мл", price: 270 },
+      { cat: "Еда", name: "Сырники со сметаной", desc: "Тёплые сырники из фермерского творога с ягодами", meta: "220 г", price: 390 },
+      { cat: "Еда", name: "Тост с авокадо и яйцом", desc: "Хрустящий хлеб на закваске, гуакамоле, яйцо пашот", meta: "250 г", price: 460 },
+      { cat: "Еда", name: "Бургер с говядиной", desc: "Мраморная котлета, чеддер, фирменный соус и картофель", meta: "340 г", price: 590 },
+      { cat: "Десерты", name: "Круассан миндальный", desc: "Слоеный круассан с миндальным кремом", meta: "110 г", price: 230 },
+      { cat: "Десерты", name: "Чизкейк Сан-Себастьян", desc: "Нежный сливочный чизкейк с карамельной корочкой", meta: "150 г", price: 360 }
+    ];
+
+    // Применяем настройки
+    document.title = CONFIG.name + " — Меню и бронь";
+    document.getElementById("navBrand").textContent = CONFIG.name;
+    document.getElementById("heroTitle").textContent = CONFIG.name;
+    document.getElementById("heroSubtitle").textContent = CONFIG.subtitle;
+    document.getElementById("heroHours").textContent = CONFIG.hours;
+    document.getElementById("cAddress").textContent = CONFIG.address;
+    document.getElementById("cHours").textContent = CONFIG.hours;
+    document.getElementById("cPhone").textContent = CONFIG.phone;
+    document.getElementById("cPhone").href = "tel:" + CONFIG.phoneRaw;
+    document.getElementById("tgLink").href = "https://t.me/" + CONFIG.telegramUsername;
+    document.getElementById("mapLink").href = CONFIG.mapUrl;
+
+    // Ставим сегодняшнюю дату в форме
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("bookDate").value = today;
+    document.getElementById("bookDate").min = today;
+
+    // Рендер вкладок и меню
+    const categories = ["Все", ...new Set(MENU.map(item => item.cat))];
+    let currentCat = "Все";
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === currentCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCat = cat;
+          renderTabs();
+          renderMenu();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const listEl = document.getElementById("menuList");
+      listEl.innerHTML = "";
+      const items = currentCat === "Все" ? MENU : MENU.filter(i => i.cat === currentCat);
+
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "dish";
+        div.innerHTML = `
+          <div>
+            <div class="dish-name">${item.name}</div>
+            <div class="dish-desc">${item.desc}</div>
+          </div>
+          <div class="dish-right">
+            <div class="dish-price">${item.price} ₽</div>
+            <div class="dish-meta">${item.meta}</div>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    renderTabs();
+    renderMenu();
+
+    // Отправка брони
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("guestName").value.trim();
+      const phone = document.getElementById("guestPhone").value.trim();
+      const date = document.getElementById("bookDate").value;
+      const time = document.getElementById("bookTime").value;
+      const guests = document.getElementById("guests").value;
+      const note = document.getElementById("note").value.trim();
+
+      const text =
+        `🔔 Новая бронь — ${CONFIG.name}\n` +
+        `👤 Имя: ${name}\n` +
+        `📞 Телефон: ${phone}\n` +
+        `📅 Дата и время: ${date} в ${time}\n` +
+        `👥 Гостей: ${guests}` +
+        (note ? `\n💬 Пожелание: ${note}` : "");
+
+      const btn = document.getElementById("submitBtn");
+      const statusBox = document.getElementById("statusBox");
+      btn.disabled = true;
+      btn.textContent = "Отправляем...";
+
+      try {
+        if (CONFIG.botToken && CONFIG.chatId) {
+          await fetch(`https://api.telegram.org/bot${CONFIG.botToken}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: CONFIG.chatId, text })
+          });
+        }
+        statusBox.textContent = `Готово, ${name}! Заявка на ${date} в ${time} (${guests}) отправлена. Мы скоро подтвердим бронь.`;
+        statusBox.classList.add("show");
+        e.target.reset();
+        document.getElementById("bookDate").value = today;
+        document.getElementById("bookTime").value = "19:00";
+      } catch (err) {
+        statusBox.textContent = "Не удалось отправить в Telegram. Позвоните нам напрямую: " + CONFIG.phone;
+        statusBox.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Подтвердить бронь";
       }
-    ];
-
-    /*************************************************************************
-     * 3. БАЗА МЕНЮ (14 ПОЗИЦИЙ С КБЖУ, МОДИФИКАТОРАМИ И ФОТО)
-     *************************************************************************/
-    const CATEGORIES = [
-      { id: 'all',      label: 'Все' },
-      { id: 'coffee',   label: '☕ Кофе' },
-      { id: 'breakfast',label: '🍳 Завтраки' },
-      { id: 'hot',      label: '🍔 Горячее' },
-      { id: 'desserts', label: '🍰 Десерты' },
-      { id: 'drinks',   label: '🥤 Напитки' },
-    ];
-
-    const DRINK_MODIFIERS = [
-      {
-        id: 'size', name: 'Размер', type: 'radio',
-        options: [
-          { id: 's', label: 'S • 250 мл', price: 0 },
-          { id: 'm', label: 'M • 350 мл', price: 60 },
-          { id: 'l', label: 'L • 450 мл', price: 110 }
-        ]
-      },
-      {
-        id: 'milk', name: 'Молоко', type: 'radio',
-        options: [
-          { id: 'regular', label: 'Обычное', price: 0 },
-          { id: 'oat', label: 'Овсяное', price: 70 },
-          { id: 'coconut', label: 'Кокосовое', price: 70 }
-        ]
-      },
-      {
-        id: 'syrup', name: 'Сироп', type: 'radio',
-        options: [
-          { id: 'none', label: 'Без сиропа', price: 0 },
-          { id: 'caramel', label: 'Солёная карамель', price: 50 },
-          { id: 'vanilla', label: 'Ваниль', price: 50 }
-        ]
-      }
-    ];
-
-    const FOOD_MODIFIERS = [
-      {
-        id: 'addons', name: 'Добавки к блюду', type: 'checkbox',
-        options: [
-          { id: 'salmon', label: 'Слабосолёный лосось', price: 190 },
-          { id: 'avocado', label: 'Спелый авокадо', price: 140 },
-          { id: 'cheese', label: 'Сыр пармезан / чеддер', price: 70 }
-        ]
-      }
-    ];
-
-    const DEFAULT_MENU = [
-      {
-        id: 'm1', cat: 'coffee', name: 'Флэт Уайт Спешелти', price: 290, weight: '250 мл',
-        kcal: 115, p: 5, f: 6, c: 9, badge: 'Хит', tags: ['hit', 'nosugar'],
-        emoji: '☕', grad: 'from-amber-800 to-stone-900',
-        img: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80',
-        desc: 'Двойной эспрессо на зерне Эфиопия с тонкой глянцевой молочной пенкой.',
-        modType: 'drink'
-      },
-      {
-        id: 'm2', cat: 'coffee', name: 'Тыквенный Раф', price: 340, weight: '300 мл',
-        kcal: 265, p: 4, f: 14, c: 28, badge: 'Новинка', tags: ['hit'],
-        emoji: '🍂', grad: 'from-orange-600 to-amber-800',
-        img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80',
-        desc: 'Нежный кофейный напиток на сливках с домашним тыквенным пюре и пряностями.',
-        modType: 'drink'
-      },
-      {
-        id: 'm3', cat: 'coffee', name: 'Матча Латте на овсяном', price: 330, weight: '300 мл',
-        kcal: 140, p: 3, f: 5, c: 19, badge: '', tags: ['vegan', 'nosugar'],
-        emoji: '🍵', grad: 'from-emerald-700 to-teal-900',
-        img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80',
-        desc: 'Церемониальный японский зелёный чай матча, взбитый с нежным овсяным молоком.',
-        modType: 'drink'
-      },
-      {
-        id: 'm4', cat: 'coffee', name: 'Айс Латте Карамель', price: 320, weight: '350 мл',
-        kcal: 195, p: 4, f: 6, c: 27, badge: 'Хит', tags: ['hit'],
-        emoji: '🧊', grad: 'from-amber-600 to-stone-800',
-        img: 'https:/
+    });
+  </script>
+</body>
+</html
